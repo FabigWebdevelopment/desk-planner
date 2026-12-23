@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desk Planner – arrange monitors and gear to scale</title>
+<meta name="description" content="Free, open source desk planner. Drag monitors, keyboard and speakers around a desk drawn to scale and see what sticks out or overlaps. Works offline, no account.">
+<link rel="canonical" href="https://fabigwebdevelopment.github.io/desk-planner/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1 data-t="title">Desk Planner</h1>
+    <p data-t="lead">Drag your gear around a desk drawn to scale and see what fits.</p>
+  </div>
+  <div class="switches">
+    <fieldset class="switch">
+      <legend class="hidden" data-t="unit">Unit</legend>
+      <label><input type="radio" name="unit" value="cm" checked><span>cm</span></label>
+      <label><input type="radio" name="unit" value="in"><span data-t="inch">inch</span></label>
+    </fieldset>
+    <fieldset class="switch">
+      <legend class="hidden" data-t="language">Language</legend>
+      <label><input type="radio" name="lang" value="en" checked><span lang="en">English</span></label>
+      <label><input type="radio" name="lang" value="de"><span lang="de">Deutsch</span></label>
+    </fieldset>
+  </div>
+</header>
+
+<main>
+  <section class="stage" aria-labelledby="desk-name">
+    <h2 id="desk-name" class="hidden" data-t="topView">Desk from above</h2>
+    <svg id="desk" role="group" aria-labelledby="desk-name"></svg>
+    <p class="hint" data-t="hint">Drag to move. With the keyboard, select an item and use the arrow keys. Hold Shift for single millimetres.</p>
+  </section>
+
+  <section class="result" aria-labelledby="result-name">
+    <h2 id="result-name" class="hidden" data-t="result">Result</h2>
+    <p id="verdict" class="verdict" role="status"></p>
+    <ul id="problems"></ul>
+  </section>
+
+  <section class="controls">
+    <div class="block">
+      <h2 data-t="desk">Desk</h2>
+      <div class="pair">
+        <label><span data-t="width">Width</span><input id="desk-w" inputmode="decimal" autocomplete="off"></label>
+        <label><span data-t="depth">Depth</span><input id="desk-d" inputmode="decimal" autocomplete="off"></label>
+      </div>
+      <p class="error" id="desk-error" role="alert"></p>
+    </div>
+
+    <div class="block" id="inspector" hidden>
+      <h2 id="item-name"></h2>
+      <div class="pair">
+        <label><span data-t="width">Width</span><input id="item-w" inputmode="decimal" autocomplete="off"></label>
+        <label><span data-t="depth">Depth</span><input id="item-d" inputmode="decimal" autocomplete="off"></label>
+      </div>
+      <p class="error" id="item-error" role="alert"></p>
+      <label><span data-t="label">Label</span><input id="item-label" maxlength="30" autocomplete="off"></label>
+      <label class="check" id="raised-row"><input type="checkbox" id="item-raised"><span data-t="raised">On an arm, nothing stands on the desk</span></label>
+      <div class="row">
+        <button type="button" id="turn" data-t="turn">Turn 90°</button>
+        <button type="button" id="remove" data-t="remove">Remove</button>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2 data-t="add">Add</h2>
+      <div class="add" id="add"></div>
+      <p class="note" data-t="addNote">These are starting sizes. Measure your own gear, including frame, stand and plugs.</p>
+      <p class="error" id="add-error" role="alert"></p>
+    </div>
+
+    <div class="block">
+      <h2 data-t="keep">Keep this plan</h2>
+      <div class="row">
+        <button type="button" id="share" data-t="share">Copy link</button>
+        <button type="button" id="save" data-t="save">Save drawing</button>
+        <button type="button" id="reset" data-t="reset">Start over</button>
+      </div>
+      <p class="note" id="kept" role="status"></p>
+      <p class="note" data-t="private">The plan lives in the address of this page. Nothing is sent or stored.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p data-t="limits">The planner compares rectangles seen from above. Check load, clamps, screen height and legroom separately.</p>
+  <p><a href="https://github.com/FabigWebdevelopment/desk-planner" data-t="source">Source code on GitHub, MIT licence</a>, <a id="imprint" href="https://pcsetup24.com/us/imprint" data-t="imprint">Imprint</a></p>
+  <p class="ad"><strong data-t="ad">Ad for our own site.</strong> <span data-t="adText">The planner comes from pcsetup24. As an Amazon Associate, pcsetup24 earns from qualifying purchases.</span> <a id="site" href="https://pcsetup24.com/us?ref=creator" data-t="adLink">Desk setups sorted by budget</a></p>
+</footer>
+
+<noscript><p class="noscript">The planner needs JavaScript. Der Planer braucht JavaScript.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
