@@ -48,3 +48,5 @@ The code is under the [MIT licence](LICENSE). The [Barlow](https://github.com/jp
 ## Who makes this
 
 Ad for our own site. The planner comes from pcsetup24. As an Amazon Associate, pcsetup24 earns from qualifying purchases. Its [desk setups](https://pcsetup24.com/us?ref=creator) are parts lists sorted by budget, also [in German](https://pcsetup24.com/de?ref=creator).
+
+There is also a [spreadsheet in German](https://docs.google.com/spreadsheets/d/1-TxHX3drfwX1zyM9Ok1X2UwJMvSjKsileABfVEIKmTY/copy) for the budget, the desk size and the yearly power cost. The link makes your own copy in Google Sheets.
